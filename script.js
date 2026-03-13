@@ -50,9 +50,8 @@ const renderTasks = (filter = "all") => {
         });
       });
 
-   
-      li.querySelector(".delete").addEventListener("click", () => {
-        deleteTask(id);
+ li.querySelector(".delete").addEventListener("click", () => {
+        showConfirmBox(id);
       });
 
       taskList.appendChild(li);
@@ -93,6 +92,39 @@ const deleteTask = (id) => {
   saveTasks(updatedTasks);
   renderTasks();
 };
+// Show centered confirmation box
+function showConfirmBox(id) {
+  // Create overlay
+  const overlay = document.createElement("div");
+  overlay.className = "overlay";
+
+  // Create confirmation box
+  const box = document.createElement("div");
+  box.className = "confirm-box";
+  box.innerHTML = `
+    <p>Are you sure you want to delete this task?</p>
+    <button class="yes">Yes</button>
+    <button class="no">No</button>
+  `;
+
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+
+
+  box.querySelector(".yes").addEventListener("click", () => {
+    deleteTask(id);
+    overlay.remove();
+  });
+
+
+  box.querySelector(".no").addEventListener("click", () => {
+    overlay.remove();
+  });
+
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) overlay.remove();
+  });
+}
 
 addBtn.addEventListener("click", addTask);
 filterBtns.forEach((btn) =>
